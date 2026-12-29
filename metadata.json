@@ -1,0 +1,6 @@
+{
+  "name": "KaamNow — Worker Profile & Day-Shift Marketplace",
+  "description": "Build your worker profile, manage skills and tools for hire, pin your work location and radius on an interactive map, and match with nearby day-shifts.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

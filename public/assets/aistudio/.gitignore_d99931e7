@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.agents/skills/
+tunnel-out.txt
+tunnel-err.txt
+.env*
+!.env.example
+!.env.local.example

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KaamNow — Work for a day. Get paid today.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFFBF5;--orange:#F97316;--orange-d:#EA580C;--teal:#0F766E;--amber:#F59E0B;--ink:#1F2937;--muted:#6B7280;--line:#FDE8D7;--radius:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+h1,h2,h3,.pop{font-family:Poppins,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;background:rgba(255,251,245,.94);backdrop-filter:blur(8px);z-index:50;border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{font-family:Poppins;font-weight:800;font-size:22px;color:var(--orange-d)}
+.logo span{color:var(--teal)}
+.nav-links{margin-left:auto;display:flex;gap:18px;font-weight:600;font-size:15px}
+@media(max-width:760px){.nav-links a:nth-child(-n+3){display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;transition:.15s}
+.btn-p{background:var(--orange);color:#fff}.btn-p:hover{background:var(--orange-d)}
+.btn-o{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.btn-t{background:var(--teal);color:#fff}
+.btn-sm{padding:8px 14px;font-size:13px}
+.hero{padding:56px 0 28px;text-align:center}
+.eyebrow{display:inline-block;background:#FFF;border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--teal)}
+.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.12;margin:16px auto 12px;max-width:760px}
+.hero h1 em{color:var(--orange-d);font-style:normal}
+.hero p{color:var(--muted);font-size:18px;max-width:620px;margin:0 auto 24px}
+.searchbar{display:flex;gap:10px;max-width:680px;margin:0 auto;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 8px 24px rgba(249,115,22,.10)}
+.searchbar input,.searchbar select{border:none;outline:none;font-size:15px;padding:10px 12px;background:transparent}
+.searchbar input{flex:1;min-width:0}
+@media(max-width:640px){.searchbar{flex-wrap:wrap;border-radius:20px}.searchbar .btn{width:100%;justify-content:center}}
+.stats{display:flex;gap:28px;justify-content:center;margin:26px 0 6px;flex-wrap:wrap}
+.stats b{font-family:Poppins;font-size:20px;display:block}
+.stats span{color:var(--muted);font-size:13px}
+section{padding:44px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 28px}
+.sec-head h2{font-size:30px;margin-bottom:8px}
+.sec-head p{color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 4px 16px rgba(31,41,55,.04)}
+.step-no{width:38px;height:38px;border-radius:50%;background:#FFF1E6;color:var(--orange-d);font-family:Poppins;font-weight:800;display:grid;place-items:center;margin-bottom:12px}
+.card h3{margin-bottom:6px}.card p{color:var(--muted);font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.chip{padding:8px 16px;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:600;font-size:14px}
+.chip.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.gig{display:flex;flex-direction:column;gap:8px}
+.gig-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.pay{font-family:Poppins;font-weight:800;color:var(--teal);font-size:19px}
+.badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:#FFF1E6;color:var(--orange-d);white-space:nowrap}
+.badge.teal{background:#E0F2F1;color:var(--teal)}
+.badge.red{background:#FEE2E2;color:#B91C1C}
+.meta{font-size:13.5px;color:var(--muted)}
+.gig .btn{margin-top:auto;justify-content:center}
+.gig .btn.done{background:var(--teal);color:#fff}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;display:grid;place-items:center;font-family:Poppins;flex-shrink:0}
+.rowitem{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #FFF1E6}
+.rowitem:last-child{border:none}
+.star{color:var(--amber);font-weight:700}
+.cta{background:linear-gradient(120deg,var(--orange),#FB923C);border-radius:28px;padding:36px;color:#fff;text-align:center}
+.cta h2{font-size:28px;margin-bottom:8px}
+.testi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.testi{grid-template-columns:1fr}}
+footer{padding:32px 0 48px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+/* Dashboard */
+#appView{display:none}
+.dash-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{padding:10px 18px;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:700}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi b{font-family:Poppins;font-size:24px;display:block}
+.kpi span{color:var(--muted);font-size:13px}
+label{font-size:13px;font-weight:700;display:block;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;background:#fff}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.form2{grid-template-columns:1fr}}
+.toggle{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-weight:600;z-index:99;transition:.3s;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.hidden{display:none!important}
+.progress{height:10px;background:#FFF1E6;border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.note{background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;padding:12px 14px;font-size:14px}
+.dispatch{border:2px dashed var(--amber);background:#FFFBEB;border-radius:16px;padding:14px;text-align:center;font-weight:600;font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav><div class="wrap nav-in">
+  <div class="logo">Kaam<span>Now</span></div>
+  <div class="nav-links">
+    <a href="#gigs">Today's work</a><a href="#how">How it works</a><a href="#courses">Learn &amp; earn</a><a href="#tools">Skill + tools</a>
+  </div>
+  <button class="btn btn-o btn-sm" onclick="showApp('employer')">For Business</button>
+  <button class="btn btn-p btn-sm" onclick="showApp('worker')">Open Dashboard →</button>
+</div></nav>
+
+<!-- ============ VIEW: LANDING ============ -->
+<div id="landingView">
+  <header class="hero wrap">
+    <span class="eyebrow">● 342 people working near you today</span>
+    <h1>Work for a day.<br><em>Get paid today.</em></h1>
+    <p>Real-world shifts near your home — waiter, shop helper, event staff, delivery help and more. No boss lock-in, no waiting for month-end salary. Just pick a shift, work, get paid.</p>
+    <form class="searchbar" onsubmit="event.preventDefault();searchGigs()">
+      <input id="qLocality" type="text" placeholder="Your locality — e.g. Indiranagar" aria-label="Locality">
+      <select id="qCat" aria-label="Category"><option value="">All work</option><option>Restaurant & Café</option><option>Events</option><option>Retail Shop</option><option>Home Help</option><option>Warehouse</option></select>
+      <button class="btn btn-p" type="submit">Find work</button>
+    </form>
+    <div class="stats">
+      <div><b>₹850</b><span>avg. day's pay</span></div>
+      <div><b>1.2 km</b><span>avg. distance</span></div>
+      <div><b>Same day</b><span>payment after shift</span></div>
+      <div><b>4.8 ★</b><span>worker rating</span></div>
+    </div>
+  </header>
+
+  <section id="how" class="wrap">
+    <div class="sec-head"><h2>How it works</h2><p>Like booking a cab — but for work. The nearest&nbsp;available person gets the shift offer first.</p></div>
+    <div class="steps">
+      <div class="card"><div class="step-no">1</div><h3>Post or browse</h3><p>Businesses post a shift ("Waiter needed tomorrow, 11am–9pm"). Students browse shifts near their locality.</p></div>
+      <div class="card"><div class="step-no">2</div><h3>Closest person is offered first</h3><p>We send the offer to nearby, suitable people first — distance, skill and rating decide. Just like a cab driver gets a ride.</p></div>
+      <div class="card"><div class="step-no">3</div><h3>Work → get paid today</h3><p>Check in at the venue with a code, finish the shift, employer confirms — money lands the same day. Both sides rate each other.</p></div>
+    </div>
+  </section>
+
+  <section id="gigs" class="wrap" style="padding-top:0">
+    <div class="sec-head"><h2>Today's work near you</h2><p>Real shifts, real pay, close to home. Tap Apply — it takes 10 seconds.</p></div>
+    <div class="chips" id="filterChips"></div>
+    <div class="grid" id="gigGrid"></div>
+    <p id="noGigs" class="hidden" style="text-align:center;color:var(--muted)">No shifts match that filter yet. Try another category — new shifts are posted every hour.</p>
+  </section>
+
+  <section id="courses" class="wrap" style="padding-top:0">
+    <div class="sec-head"><h2>Learn for a few days. <span style="color:var(--teal)">Then work &amp; earn.</span></h2><p>Short practical courses at real businesses. Finish, earn your skill badge, start picking shifts.</p></div>
+    <div class="grid" id="courseGrid"></div>
+  </section>
+
+  <section id="tools" class="wrap" style="padding-top:0">
+    <div class="sec-head"><h2>Have a skill or a tool?</h2><p>A drill, a ladder, a speaker, a bike — or just handy hands. List it, help neighbours for a few hours, earn extra.</p></div>
+    <div class="grid" id="toolGrid"></div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="sec-head"><h2>People trust KaamNow because…</h2></div>
+    <div class="testi">
+      <div class="card"><p>⭐⭐⭐⭐⭐</p><p style="color:var(--ink);margin:8px 0">"My regular waiter was on leave. Posted at 9am, had a verified person by lunch. She came back again on the weekend rush."</p><b>Sunita · Café owner</b></div>
+      <div class="card"><p>⭐⭐⭐⭐⭐</p><p style="color:var(--ink);margin:8px 0">"I pick evening shifts between classes. Worked a wedding event Saturday, ₹900 in my UPI before I reached home."</p><b>Aarav, 20 · Student worker</b></div>
+      <div class="card"><p>⭐⭐⭐⭐⭐</p><p style="color:var(--ink);margin:8px 0">"Did the 3-day barista course. Now I pick up café shifts every weekend with my badge — the course literally led to the income."</p><b>Priya, 19 · Learner</b></div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="split">
+      <div class="card"><h3>🛡️ Safe by design</h3><p style="margin-top:8px">ID-verified workers &amp; businesses · pay held safely until your shift is done · shift details shared only after confirmation · rate both ways, every time.</p></div>
+      <div class="card"><h3>💬 Fair &amp; clear</h3><p style="margin-top:8px">Exact pay &amp; hours on every card. No "registration fee" ever to apply. Platform fee is shown upfront — no surprise cuts.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="cta"><h2>Need a person tomorrow? Or free tomorrow?</h2><p style="opacity:.92;margin-bottom:18px">Both take two minutes on KaamNow.</p>
+    <button class="btn" style="background:#fff;color:var(--orange-d)" onclick="showApp('worker')">I'm looking for work</button>
+    <button class="btn btn-t" onclick="showApp('employer')">I need to hire</button></div>
+  </section>
+  <footer>KaamNow — prototype v0 · Work for a day, get paid today.<br>Demo data only. Not a real service yet.</footer>
+</div>
+
+<!-- ============ VIEW: DASHBOARD ============ -->
+<div id="appView" class="wrap" style="padding:28px 20px 60px">
+  <div class="dash-head">
+    <button class="btn btn-o btn-sm" onclick="showLanding()">← Back to site</button>
+    <h2 class="pop" style="font-size:24px">My Dashboard</h2>
+    <span class="badge teal" id="roleBadge">Working as: Student Worker</span>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <button class="btn btn-o btn-sm" id="tabWorkerBtn" onclick="setRole('worker')">👷 Worker</button>
+      <button class="btn btn-o btn-sm" id="tabEmployerBtn" onclick="setRole('employer')">🏪 Employer</button>
+    </div>
+  </div>
+
+  <!-- WORKER -->
+  <div id="workerDash">
+    <div class="kpis">
+      <div class="card kpi"><b id="kEarned">₹1,850</b><span>Earned this week</span></div>
+      <div class="card kpi"><b>7</b><span>Shifts completed</span></div>
+      <div class="card kpi"><b>4.9 ★</b><span>Your rating</span></div>
+      <div class="card kpi"><b>1</b><span>Shift booked</span></div>
+    </div>
+    <div class="toggle" style="margin-bottom:16px"><input type="checkbox" id="availNow" checked onchange="toast(this.checked?'You are now visible to nearby employers':'You are hidden for now')"> <label for="availNow" style="margin:0">I'm available now — show me to nearby businesses</label></div>
+    <div class="tabs"><button class="tab on" onclick="wTab(this,'nearby')">Shifts near me</button><button class="tab" onclick="wTab(this,'mine')">My shifts</button><button class="tab" onclick="wTab(this,'learn')">My learning</button></div>
+    <div id="wNearby"><div class="grid" id="workerGigGrid"></div></div>
+    <div id="wMine" class="hidden">
+      <div class="card" id="myShiftCard">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h3>Café shift — Indiranagar</h3><span class="badge teal">Confirmed ✓</span></div>
+        <p class="meta">Tomorrow · 11:00 AM – 9:00 PM · ₹850 · Café Aroma (4.8 ★) · 0.8 km</p>
+        <p style="margin:10px 0;font-size:14px">Full address &amp; contact shared after confirmation. On arrival, enter the 4-digit code the café shows you:</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="checkinCode" placeholder="e.g. 4821" maxlength="4" style="max-width:150px"><button class="btn btn-t btn-sm" onclick="checkIn()">Check in</button></div>
+        <p class="meta" id="checkinMsg" style="margin-top:8px">💡 Demo code: <b>4821</b></p>
+      </div>
+      <div class="card" id="emptyMine" style="margin-top:14px"><h3>Nothing here yet?</h3><p>Apply to a nearby shift above — confirmed shifts will appear here with check-in.</p></div>
+    </div>
+    <div id="wLearn" class="hidden">
+      <div class="card"><h3>☕ Barista Basics — 3-day course</h3><p class="meta">At Café Aroma partner centre · Ends Friday</p>
+      <div class="progress" style="margin:12px 0"><i style="width:66%"></i></div><p class="meta">Day 2 of 3 done · Practical test Friday · Badge unlocks café shifts</p></div>
+      <div class="card" style="margin-top:14px"><h3>🏅 Your skill badges</h3><p style="margin-top:6px"><span class="badge teal">Waiting tables ✓</span> <span class="badge">Billing / POS</span> <span class="badge">Barista — in progress</span></p></div>
+    </div>
+  </div>
+
+  <!-- EMPLOYER -->
+  <div id="employerDash" class="hidden">
+    <div class="split">
+      <div class="card">
+        <h3>Post a shift — takes 2 minutes</h3>
+        <form onsubmit="event.preventDefault();postShift()">
+          <label>What work do you need?</label><input type="text" id="pTitle" placeholder="e.g. Waiter for weekend rush" required>
+          <div class="form2">
+            <div><label>Date</label><input type="date" id="pDate" required></div>
+            <div><label>Locality</label><input type="text" id="pLoc" placeholder="Indiranagar" required></div>
+            <div><label>Start</label><input type="time" id="pStart" value="11:00" required></div>
+            <div><label>End</label><input type="time" id="pEnd" value="21:00" required></div>
+            <div><label>Pay (₹ total for the shift)</label><input type="number" id="pPay" placeholder="850" min="100" required></div>
+            <div><label>People needed</label><input type="number" id="pCount" value="1" min="1" max="20" required></div>
+          </div>
+          <label>Skills needed (pick closest)</label>
+          <select id="pSkill"><option>Waiting tables</option><option>Billing / POS</option><option>Event help</option><option>Delivery helper</option><option>Cleaning / Home help</option><option>Packing / Warehouse</option></select>
+          <button class="btn btn-p" type="submit" style="width:100%;justify-content:center;margin-top:16px">Publish shift → offer to nearest workers</button>
+          <p class="meta" style="margin-top:8px">You pay online after a worker confirms. Money is released only after the shift is done.</p>
+        </form>
+      </div>
+      <div>
+        <div class="card" id="dispatchCard">
+          <h3>🔴 Live dispatch — nearest first</h3>
+          <p class="meta" id="dispatchText">Post a shift and watch offers go to the closest suitable workers, like a cab gets a ride.</p>
+          <div id="workerList" style="margin-top:8px"></div>
+        </div>
+        <div class="card" style="margin-top:14px"><h3>My posted shifts</h3><div id="myGigs"><p class="meta">None yet in this demo — post one on the left.</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+let toastT; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200)}
+
+let gigs=[
+ {id:1,title:"Waiter — weekend rush",biz:"Café Aroma",cat:"Restaurant & Café",pay:850,when:"Tomorrow · 11am–9pm",loc:"Indiranagar",dist:0.8,rating:4.8,tag:"Urgent",cls:"red"},
+ {id:2,title:"Event hostess / attendant",biz:"Skyline Banquets",cat:"Events",pay:1200,when:"Saturday · 5–11pm",loc:"MG Road",dist:1.6,rating:4.7,tag:"6 hrs"},
+ {id:3,title:"Shop billing helper",biz:"FreshMart Kirana",cat:"Retail Shop",pay:600,when:"Today · 4–9pm",loc:"Koramangala",dist:2.1,rating:4.6,tag:"5 hrs"},
+ {id:4,title:"Waiter — dinner service",biz:"Spice Route",cat:"Restaurant & Café",pay:700,when:"Today · 6–11pm",loc:"Indiranagar",dist:1.1,rating:4.9,tag:"Urgent",cls:"red"},
+ {id:5,title:"House shifting helper (2 hrs)",biz:"The Patels, home",cat:"Home Help",pay:500,when:"Sunday · 10am–12pm",loc:"HSR Layout",dist:3.4,rating:5.0,tag:"Home"},
+ {id:6,title:"Warehouse packing helper",biz:"QuickKart Fulfilment",cat:"Warehouse",pay:950,when:"Tomorrow · 9am–6pm",loc:"Peenya",dist:5.2,rating:4.5,tag:"Full day"},
+];
+let applied=new Set(), myPosted=[];
+const cats=["All","Restaurant & Café","Events","Retail Shop","Home Help","Warehouse"];
+let activeCat="All";
+
+function gigCard(g,btnLabel){
+  const done=applied.has(g.id);
+  return `<div class="card gig">
+    <div class="gig-top"><span class="pay">₹${g.pay.toLocaleString('en-IN')}</span><span class="badge ${g.cls||''}">${g.tag}</span></div>
+    <h3>${g.title}</h3>
+    <p class="meta">${g.biz} · ${g.rating} ★<br>${g.when}<br>📍 ${g.loc} · ${g.dist} km away</p>
+    <button class="btn ${done?'done':'btn-p'} btn-sm" ${done?'disabled':''} onclick="applyGig(${g.id},this)">${done?'Applied ✓':(btnLabel||'Apply — 10 sec')}</button>
+  </div>`;
+}
+function renderCats(){$('#filterChips').innerHTML=cats.map(c=>`<button class="chip ${c===activeCat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('')}
+function setCat(c){activeCat=c;renderCats();renderGigs()}
+function renderGigs(filterText='',filterCat=''){
+  let list=gigs.filter(g=>(activeCat==="All"||g.cat===activeCat)&&(!filterCat||g.cat===filterCat)&&(!filterText||(g.loc+" "+g.title+" "+g.biz).toLowerCase().includes(filterText.toLowerCase())));
+  $('#gigGrid').innerHTML=list.map(g=>gigCard(g)).join('');
+  $('#noGigs').classList.toggle('hidden',list.length>0);
+  $('#workerGigGrid').innerHTML=gigs.map(g=>gigCard(g)).join('');
+}
+function searchGigs(){const t=$('#qLocality').value,c=$('#qCat').value;activeCat="All";renderCats();renderGigs(t,c);document.getElementById('gigs').scrollIntoView({behavior:'smooth'});toast(t?`Showing work near “${t}”`:'Showing all nearby work')}
+function applyGig(id,btn){applied.add(id);const g=gigs.find(x=>x.id===id);toast(`Applied for “${g.title}” (₹${g.pay}). ${g.biz} usually replies within the hour.`);renderGigs();$('#kEarned').textContent='₹1,850';}
+
+const courses=[
+ {t:"Barista Basics",d:"3 days · Café Aroma, Indiranagar",p:999,out:"Earn Barista badge → café shifts",cls:"teal"},
+ {t:"Restaurant Service Pro",d:"5 days · Spice Route partner centre",p:1499,out:"Waiting-tables badge → dinner shifts",cls:""},
+ {t:"Retail Billing (POS machine)",d:"2 days · FreshMart training room",p:799,out:"Billing badge → shop shifts near home",cls:""},
+];
+$('#courseGrid').innerHTML=courses.map(c=>`<div class="card gig"><span class="badge ${c.cls}">Starts Monday</span><h3 style="margin-top:8px">${c.t}</h3><p class="meta">${c.d}<br><b style="color:var(--teal)">${c.out}</b></p><span class="pay" style="font-size:17px">₹${c.p.toLocaleString('en-IN')} <span style="font-size:12px;color:var(--muted);font-weight:400">full course</span></span><button class="btn btn-t btn-sm" onclick="toast('Course added to your dashboard (demo). Pay securely to reserve your seat.')">Enroll — reserve seat</button></div>`).join('');
+
+const tools=[
+ {t:"Cordless drill + furniture fixing",who:"Rohan · 1.2 km",p:"₹400 / visit"},
+ {t:"Ladder + fan/curtain fitting help",who:"Imran · 2.0 km",p:"₹350 / visit"},
+ {t:"Speaker + mic for small events",who:"Kavya · 0.9 km",p:"₹600 / evening"},
+];
+$('#toolGrid').innerHTML=tools.map(t=>`<div class="card gig"><h3>${t.t}</h3><p class="meta">${t.who}<br><b style="color:var(--ink)">${t.p}</b></p><button class="btn btn-o btn-sm" onclick="toast('Request sent to ${t.who.split(' ·')[0]} (demo). They usually reply within the hour.')">Request booking</button></div>`).join('');
+
+const nearWorkers=[
+ {n:"Aarav S.",r:4.9,d:0.8,s:"Waiting tables · Billing",a:"AS"},
+ {n:"Meera K.",r:4.8,d:1.3,s:"Event help · Barista badge",a:"MK"},
+ {n:"Arjun P.",r:4.7,d:2.4,s:"Delivery helper · Has bike",a:"AP"},
+ {n:"Sara D.",r:5.0,d:3.1,s:"Waiting tables",a:"SD"},
+];
+function renderWorkers(stateNote){
+  $('#workerList').innerHTML=nearWorkers.map((w,i)=>`<div class="rowitem"><div class="avatar">${w.a}</div><div style="flex:1"><b>${w.n}</b> <span class="star">★${w.r}</span><br><span class="meta">${w.s} · ${w.d} km away</span></div><span class="badge ${i===0?'red':''}" data-wstatus="${i}">${stateNote||'Waiting'}</span></div>`).join('');
+}
+
+function showApp(role){$('#landingView').classList.add('hidden');$('#appView').style.display='block';setRole(role);window.scrollTo(0,0)}
+function showLanding(){$('#landingView').classList.remove('hidden');$('#appView').style.display='none'}
+function setRole(role){
+  const w=role==='worker';
+  $('#workerDash').classList.toggle('hidden',!w);$('#employerDash').classList.toggle('hidden',w);
+  $('#roleBadge').textContent=w?'Working as: Student Worker':'Hiring as: Business';
+  $('#tabWorkerBtn').className='btn btn-sm '+ (w?'btn-p':'btn-o');
+  $('#tabEmployerBtn').className='btn btn-sm '+ (!w?'btn-p':'btn-o');
+  if(!w&&!$('#workerList').children.length)renderWorkers();
+}
+function wTab(btn,id){btn.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));btn.classList.add('on');['wNearby','wMine','wLearn'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id))}
+
+function checkIn(){
+  if($('#checkinCode').value==='4821'){$('#checkinMsg').innerHTML='✅ <b>Checked in!</b> You are on the clock. Payment releases after the café confirms your shift.';toast('Checked in ✓ Welcome to your shift!')}
+  else toast('That code does not match. Ask the café for today’s 4-digit code.');
+}
+
+function postShift(){
+  const g={id:Date.now(),title:$('#pTitle').value,biz:"Your business",cat:"Restaurant & Café",pay:+$('#pPay').value||0,when:$('#pDate').value+' · '+$('#pStart').value+'–'+$('#pEnd').value,loc:$('#pLoc').value,dist:0,rating:5.0,tag:"New",cls:"teal"};
+  gigs.unshift(g);myPosted.unshift(g);renderGigs();
+  $('#myGigs').innerHTML=myPosted.map(x=>`<div class="rowitem"><div style="flex:1"><b>${x.title}</b><br><span class="meta">${x.loc} · ₹${x.pay.toLocaleString('en-IN')} · ${x.when}</span></div><span class="badge teal">Open</span></div>`).join('');
+  $('#dispatchText').innerHTML='📡 Offering your shift to the <b>closest</b> suitable workers first…';
+  renderWorkers('Offer sent');
+  setTimeout(()=>{document.querySelector('[data-wstatus="0"]').textContent='Accepted ✓';document.querySelector('[data-wstatus="0"]').className='badge teal';$('#dispatchText').innerHTML='✅ <b>Aarav (0.8 km away) accepted!</b> Full address &amp; contact are now shared with both of you. Show Aarav your check-in code on arrival.';toast('Shift accepted by the nearest worker ✓')},1800);
+  toast('Shift published — offering to nearby workers now');
+}
+
+renderCats();renderGigs();renderWorkers();
+</script>
+</body>
+</html>
